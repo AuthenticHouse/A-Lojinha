@@ -1,0 +1,16 @@
+[
+    {
+        "email": "johanivan1996@gmail.com",
+        "clave": "123456",
+        "nombre": "Johan",
+        "apellido": "Jimenez",
+        "nombreUsuario": "jaguer"
+    },
+    {
+        "email": "midudev@gmail.com",
+        "clave": "123456",
+        "nombre": "Midu",
+        "apellido": "Dev",
+        "nombreUsuario": "midudev"
+    }
+]
