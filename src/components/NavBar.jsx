@@ -8,8 +8,8 @@ export const NavBar = () => {
                 <NavLink to="/">
                     <img src={Logo} alt="Logo" className="w-[70px] h-[70px] object-contain" />
                 </NavLink>
-                <section className="flex items-center gap-2">
-                    <input type="search" placeholder="Pesquisar" className="h-[30px] w-[300px] rounded-xl px-2 text-[14px] text-white placeholder:text-white" />
+                <section className="bg-gray-800/70 flex items-center gap-2 border-[2px] border-orange-500 rounded-xl px-4">
+                    <input type="search" placeholder="Pesquisar" className="h-[30px] w-[400px] rounded-xl px-2 text-[14px] text-white placeholder:text-white focus:outline-none" />
                     <button>
                         <img src={Search} alt="Search" className="w-[20px] h-[20px] object-contain" />
                     </button>
