@@ -5,30 +5,15 @@ import electronica from './../assets/images/electronica2.jpg'
 import joyeria from './../assets/images/fondo-joyeria.jpg'
 import moda from './../assets/images/dark-fondo-ropa.jpg'
 import sigaComprando from './../assets/images/sigaComprando.jpg'
+import { useSlicer } from '../hooks/useSlicer'
 
 export const PublicityHome = () => {
 
-  const [currentPosition, setCurrentPosition] = useState('mx-[0%]');
-
-  const slicer = (position) => {
-    switch (position) {
-      case '1':
-        setCurrentPosition('mx-[0%]');
-        break;
-      case '2':
-        setCurrentPosition('mx-[-100%]');
-        break;
-      case '3':
-        setCurrentPosition('mx-[-200%]');
-        break;
-      case '4':
-        setCurrentPosition('mx-[-300%]');
-        break;
-    }
-  }
+  const { currentPosition, slicer, statusButtons } = useSlicer()
 
   return (
-    <article className={"w-[400%] h-screen flex transition-all duration-300 ease-in-out " + currentPosition}>
+    <>
+      <article className={"w-[400%] h-screen flex transition-all duration-300 ease-in-out " + currentPosition}>
         <section className="w-[25%] h-screen relative">
           <img src={electronica} alt="electronica" className="absolute inset-0 w-full h-screen object-cover -z-10" />
           <div className="w-[40%] h-screen mx-[5%] flex flex-col items-center justify-center gap-4">
@@ -77,12 +62,13 @@ export const PublicityHome = () => {
             </p>
           </div>
         </section>
-        <section className="w-[100%] h-[5%] absolute bottom-0 left-0 flex justify-center items-center gap-4">
-          <button onClick={() => slicer('1')} className="w-[15px] h-[15px] rounded-full border-2 border-white bg-gray-500 opacity-20 hover:opacity-80 hover:bg-orange-500"></button>
-          <button onClick={() => slicer('2')} className="w-[15px] h-[15px] rounded-full border-2 border-white bg-gray-500 opacity-20 hover:opacity-80 hover:bg-orange-500"></button>
-          <button onClick={() => slicer('3')} className="w-[15px] h-[15px] rounded-full border-2 border-white bg-gray-500 opacity-20 hover:opacity-80 hover:bg-orange-500"></button>
-          <button onClick={() => slicer('4')} className="w-[15px] h-[15px] rounded-full border-2 border-white bg-gray-500 opacity-20 hover:opacity-80 hover:bg-orange-500"></button>
-        </section>
       </article>
+      <section className="w-[100%] h-[5%] absolute bottom-0 left-0 flex justify-center items-center gap-4 transition-all duration-100 ease-in-out">
+        <button onClick={() => slicer('1')} className={ statusButtons('mx-[0%]')  }></button>
+        <button onClick={() => slicer('2')} className={ statusButtons('mx-[-100%]') }></button>
+        <button onClick={() => slicer('3')} className={ statusButtons('mx-[-200%]') }></button>
+        <button onClick={() => slicer('4')} className={ statusButtons('mx-[-300%]') }></button>
+      </section>
+    </>
   )
 }
