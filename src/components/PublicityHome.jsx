@@ -63,7 +63,7 @@ export const PublicityHome = () => {
           </div>
         </section>
       </article>
-      <section className="w-[100%] h-[5%] absolute bottom-0 left-0 flex justify-center items-center gap-4 transition-all duration-100 ease-in-out">
+      <section className="w-[100%] h-[5%] absolute bottom-0 left-0 flex justify-center items-center gap-4">
         <button onClick={() => slicer('1')} className={ statusButtons('mx-[0%]')  }></button>
         <button onClick={() => slicer('2')} className={ statusButtons('mx-[-100%]') }></button>
         <button onClick={() => slicer('3')} className={ statusButtons('mx-[-200%]') }></button>
